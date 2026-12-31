@@ -5,8 +5,8 @@ export const siteConfig = {
   pillars: ["Finance", "Technology", "Growth"] as const,
   description:
     "Pacegro is a forward-thinking financial advisory and technology consulting firm that helps businesses improve financial performance, streamline operations, implement technology, and achieve sustainable growth.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pacegro.geri.io",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pacegro.geri.io",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pacegro.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pacegro.com",
   location: "United States · Serving Growth-Minded Businesses Nationwide",
 
   // Third-party zero-backend integrations (swap via env vars or directly here)

@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` (or set Repository Variables in GitHub / Env
 - `NEXT_PUBLIC_WEB3FORMS_KEY` — Free [Web3Forms](https://web3forms.com) access key for Contact Form email notifications and spam protection.
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics 4 measurement ID (`G-...`).
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — Google Search Console verification token.
-- `NEXT_PUBLIC_CONTACT_EMAIL` — Business email address (default `hello@pacegro.geri.io`).
+- `NEXT_PUBLIC_CONTACT_EMAIL` — Business email address (default `hello@pacegro.com`).
 
 ## Publishing New Insights Articles
 
