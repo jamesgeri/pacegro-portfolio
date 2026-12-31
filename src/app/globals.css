@@ -9,8 +9,10 @@
   --pg-muted: #737373;
   --pg-border: #e5e5e5;
   --pg-border-strong: #d4d4d4;
-  --pg-signal: #057a55;
-  --pg-signal-dark: #046c4e;
+  --pg-signal: #047857;
+  --pg-signal-dark: #065f46;
+  --pg-signal-mist: #f2f7f5;
+  --pg-signal-border: #d4e4dd;
 }
 
 @theme inline {
@@ -69,6 +71,7 @@ dialog:modal {
   width: 100%;
   padding: 0;
   border: 1px solid #0a0a0a;
+  border-top: 3px solid var(--pg-signal);
   border-radius: 2px;
   background: #ffffff;
   color: var(--pg-ink);
@@ -96,8 +99,8 @@ dialog::backdrop {
 
 .pg-input:focus {
   outline: none;
-  border-color: var(--pg-ink);
-  box-shadow: 0 0 0 1px var(--pg-ink);
+  border-color: var(--pg-signal);
+  box-shadow: 0 0 0 1px var(--pg-signal);
 }
 
 .pg-input:is(:user-invalid, .user-invalid-fallback) {
@@ -106,7 +109,7 @@ dialog::backdrop {
 }
 
 .pg-input:is(:user-valid, .user-valid-fallback) {
-  border-color: var(--pg-ink);
+  border-color: var(--pg-signal);
 }
 
 .pg-error-msg {
@@ -219,8 +222,8 @@ dialog::backdrop {
 }
 
 .pg-prose blockquote {
-  border-left: 2px solid var(--pg-ink);
-  background: var(--pg-alabaster);
+  border-left: 3px solid var(--pg-signal);
+  background: var(--pg-signal-mist);
   padding: 1.25rem 1.5rem;
   margin: 2rem 0;
   color: var(--pg-ink);

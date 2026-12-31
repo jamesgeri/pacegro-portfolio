@@ -18,8 +18,8 @@ export default function IndustriesPage() {
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            PACEGRO // INDUSTRIES
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            PACEGRO {"//"} INDUSTRIES
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Deep operating context across modern business models.
@@ -32,21 +32,21 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F6F7] py-16 sm:py-24">
+      <section className="bg-[#F2F7F5] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl space-y-6 px-6">
           {industriesData.map((industry, index) => (
             <article
               key={industry.id}
               id={industry.id}
-              className="scroll-mt-24 border border-[#E5E5E5] bg-white p-7 sm:p-10"
+              className="scroll-mt-24 border border-[#D4E4DD] bg-white p-7 sm:p-10"
             >
               <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
-                    <span className="text-[#0A0A0A] tabular-nums">
+                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
+                    <span className="font-semibold tabular-nums">
                       0{index + 1}
                     </span>
-                    <span>/</span>
+                    <span className="text-[#047857]/40">/</span>
                     <span>{industry.tag}</span>
                   </div>
                   <h2 className="mt-4 font-display text-2xl font-semibold text-[#0A0A0A]">
@@ -59,7 +59,7 @@ export default function IndustriesPage() {
                     {industry.focusMetrics.map((metric) => (
                       <span
                         key={metric}
-                        className="border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] text-[#0A0A0A]"
+                        className="border border-[#D4E4DD] bg-[#F2F7F5] px-2.5 py-1 font-mono text-[11px] text-[#047857]"
                       >
                         {metric}
                       </span>

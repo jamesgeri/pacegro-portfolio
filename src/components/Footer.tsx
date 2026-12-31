@@ -12,7 +12,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#1F1F1F] bg-[#0A0A0A] text-white">
+    <footer className="border-t-2 border-[#047857] bg-[#0A0A0A] text-white">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Brand column */}
@@ -112,7 +112,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={openBooking}
-                  className="inline-flex cursor-pointer items-center gap-1 font-medium text-white transition-colors hover:text-[#34D399]"
+                  className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#34D399] transition-colors hover:text-white"
                 >
                   Schedule a Call
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

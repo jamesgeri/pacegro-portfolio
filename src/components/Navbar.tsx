@@ -50,7 +50,7 @@ export function Navbar() {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#0A0A0A]"
+                    className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#047857]"
                   />
                 )}
               </Link>
@@ -63,10 +63,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={openBooking}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] bg-[#0A0A0A] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] bg-[#047857] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#065F46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857]"
           >
             Let’s Talk
-            <ArrowUpRight className="h-4 w-4 text-white/75" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-white/85" aria-hidden="true" />
           </button>
         </div>
 
@@ -118,10 +118,10 @@ export function Navbar() {
                 setMobileOpen(false);
                 openBooking();
               }}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0A] px-4 py-3 text-sm font-medium text-white"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#047857] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#065F46]"
             >
               Let’s Talk
-              <ArrowUpRight className="h-4 w-4 text-white/75" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-white/85" aria-hidden="true" />
             </button>
           </div>
         </div>

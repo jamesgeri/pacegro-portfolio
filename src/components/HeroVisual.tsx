@@ -42,17 +42,17 @@ export function HeroVisual() {
   const isGrowth = active === "growth";
 
   return (
-    <div className="relative border border-[#E5E5E5] bg-[#FAFAFA]">
+    <div className="relative border border-[#D4E4DD] border-t-2 border-t-[#047857] bg-[#F2F7F5]">
       {/* Architectural registration crosshairs */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[5px] -top-[5px] font-mono text-[10px] leading-none text-[#0A0A0A]/45 select-none"
+        className="pointer-events-none absolute -left-[5px] -top-[6px] font-mono text-[10px] leading-none text-[#047857] select-none"
       >
         +
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[5px] -top-[5px] font-mono text-[10px] leading-none text-[#0A0A0A]/45 select-none"
+        className="pointer-events-none absolute -right-[5px] -top-[6px] font-mono text-[10px] leading-none text-[#047857] select-none"
       >
         +
       </span>
@@ -69,21 +69,21 @@ export function HeroVisual() {
         +
       </span>
 
-      {/* Minimal monochrome top metadata strip */}
+      {/* Top metadata strip */}
       <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-white px-5 py-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
-          PACEGRO // ARCHITECTURE
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A0A0A]">
+          PACEGRO {"//"} ARCHITECTURE
         </span>
-        <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+        <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#047857]">
           <span
-            className="h-1.5 w-1.5 rounded-full bg-[#057A55] animate-pg-beacon"
+            className="h-1.5 w-1.5 rounded-full bg-[#047857] animate-pg-beacon"
             aria-hidden="true"
           />
           {current.coordinate}
         </span>
       </div>
 
-      {/* Pure Abstract Isometric Hexagonal Geometry echoing the PG monogram */}
+      {/* Isometric Hexagonal Geometry echoing the PG monogram with confident emerald depth */}
       <div className="relative bg-white px-4 py-6 sm:px-8 sm:py-8">
         <svg
           viewBox="0 0 480 340"
@@ -91,46 +91,57 @@ export function HeroVisual() {
           role="img"
           aria-label="Abstract isometric geometric architecture representing Finance, Technology, and Growth"
         >
+          <defs>
+            <linearGradient id="pgEmeraldFacet" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#047857" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#047857" stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id="pgGrowthGlow" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#047857" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#047857" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
+
           {/* Subtle 30-degree isometric guide lattice */}
-          <g stroke="#0A0A0A" strokeOpacity="0.065" strokeWidth="1">
-            {/* Outer reference hexagon */}
+          <g stroke="#0A0A0A" strokeOpacity="0.07" strokeWidth="1">
             <polygon
               points="240,22 382,104 382,236 240,318 98,236 98,104"
               fill="none"
             />
-            {/* Mid reference hexagon */}
             <polygon
               points="240,58 350,122 350,218 240,282 130,218 130,122"
               fill="none"
               strokeDasharray="3 5"
             />
-            {/* Isometric axes */}
             <line x1="240" y1="22" x2="240" y2="318" />
             <line x1="98" y1="104" x2="382" y2="236" />
             <line x1="382" y1="104" x2="98" y2="236" />
-            <line x1="48" y1="236" x2="432" y2="236" strokeOpacity="0.04" />
           </g>
+
+          {/* Soft emerald architectural prism facet */}
+          <polygon
+            points="240,72 338,128 240,184 142,128"
+            fill="url(#pgEmeraldFacet)"
+            opacity={isGrowth || isTech ? 1 : 0.45}
+          />
 
           {/* LAYER 01 — FINANCE: Foundational isometric prism plane */}
           <g
             className="transition-opacity duration-300"
-            opacity={isFinance ? 1 : 0.42}
+            opacity={isFinance ? 1 : 0.48}
           >
-            {/* Base isometric diamond */}
             <polygon
               points="240,188 338,244 240,300 142,244"
-              fill={isFinance ? "#0A0A0A" : "#F6F6F7"}
-              fillOpacity={isFinance ? 0.06 : 0.9}
-              stroke="#0A0A0A"
-              strokeWidth={isFinance ? "1.75" : "1"}
+              fill={isFinance ? "url(#pgGrowthGlow)" : "#F2F7F5"}
+              stroke={isFinance ? "#047857" : "#0A0A0A"}
+              strokeWidth={isFinance ? "1.8" : "1"}
             />
-            {/* Inner foundation facets */}
             <polyline
               points="166,230 240,272 314,230"
               fill="none"
-              stroke="#0A0A0A"
-              strokeWidth={isFinance ? "1.4" : "0.9"}
-              strokeOpacity="0.7"
+              stroke={isFinance ? "#047857" : "#0A0A0A"}
+              strokeWidth={isFinance ? "1.5" : "0.9"}
+              strokeOpacity="0.75"
             />
             <polyline
               points="190,216 240,245 290,216"
@@ -144,33 +155,29 @@ export function HeroVisual() {
           {/* LAYER 02 — TECHNOLOGY: Interlocking isometric conduits & geometric frame */}
           <g
             className="transition-opacity duration-300"
-            opacity={isTech ? 1 : 0.55}
+            opacity={isTech ? 1 : 0.62}
           >
-            {/* Structural architectural cube / interlocking PG-inspired hex facets */}
             <polygon
               points="240,72 338,128 338,212 240,268 142,212 142,128"
               fill="none"
               stroke="#0A0A0A"
-              strokeWidth={isTech ? "2" : "1.25"}
+              strokeWidth={isTech ? "2" : "1.3"}
             />
-            {/* Inner stepped interlocking ribs */}
             <path
               d="M 142 170 L 240 114 L 308 153 L 308 196 L 240 235 L 172 196"
               fill="none"
-              stroke="#0A0A0A"
-              strokeWidth={isTech ? "2" : "1.25"}
+              stroke={isTech ? "#047857" : "#0A0A0A"}
+              strokeWidth={isTech ? "2.1" : "1.25"}
               strokeLinejoin="miter"
             />
-            {/* Animated subtle data conduit along the interlocking diagonal */}
             <path
               d="M 142 212 L 240 156 L 338 100"
               fill="none"
-              stroke="#0A0A0A"
-              strokeWidth={isTech ? "2.2" : "1.2"}
+              stroke={isTech ? "#047857" : "#0A0A0A"}
+              strokeWidth={isTech ? "2.2" : "1.25"}
               strokeDasharray="6 18"
               className="animate-pg-flow"
             />
-            {/* Precision square geometric nodes */}
             {[
               [142, 128],
               [240, 72],
@@ -186,83 +193,87 @@ export function HeroVisual() {
                 y={cy - 3.5}
                 width="7"
                 height="7"
-                fill={isTech && idx === 6 ? "#057A55" : "#FFFFFF"}
-                stroke="#0A0A0A"
+                fill={idx === 6 || (isTech && idx % 2 === 1) ? "#047857" : "#FFFFFF"}
+                stroke={idx === 6 ? "#047857" : "#0A0A0A"}
                 strokeWidth="1.5"
               />
             ))}
           </g>
 
-          {/* LAYER 03 — GROWTH: Surgical emerald ascending isometric trajectory */}
+          {/* LAYER 03 — GROWTH: Confident emerald ascending isometric trajectory */}
           <g
             className="transition-opacity duration-300"
-            opacity={isGrowth ? 1 : 0.7}
+            opacity={isGrowth ? 1 : 0.78}
           >
-            {/* Stepped isometric forward progression rising through the structure */}
+            {/* Subtle shaded growth wedge beneath trajectory */}
+            <polygon
+              points="110,250 176,212 176,182 240,146 240,118 364,46 364,120 240,192 110,268"
+              fill="url(#pgGrowthGlow)"
+              opacity={isGrowth ? 0.7 : 0.3}
+            />
             <path
               d="M 110 250 L 176 212 L 176 182 L 240 146 L 240 118 L 364 46"
               fill="none"
-              stroke="#057A55"
-              strokeWidth={isGrowth ? "2.6" : "1.75"}
+              stroke="#047857"
+              strokeWidth={isGrowth ? "2.8" : "2"}
               strokeLinecap="square"
               strokeLinejoin="miter"
             />
-            {/* Subtle kinetic signal pulse along the growth vector */}
             <path
               d="M 110 250 L 176 212 L 176 182 L 240 146 L 240 118 L 364 46"
               fill="none"
               stroke="#FFFFFF"
-              strokeOpacity="0.65"
-              strokeWidth="1.5"
-              strokeDasharray="5 43"
+              strokeOpacity="0.7"
+              strokeWidth="1.6"
+              strokeDasharray="6 42"
               className="animate-pg-flow"
             />
-            {/* Crisp geometric arrowhead */}
             <polyline
-              points="346,45 364,46 356,62"
+              points="345,45 364,46 356,63"
               fill="none"
-              stroke="#057A55"
-              strokeWidth={isGrowth ? "2.6" : "1.75"}
+              stroke="#047857"
+              strokeWidth={isGrowth ? "2.8" : "2"}
               strokeLinecap="square"
               strokeLinejoin="miter"
             />
-            {/* Apex pulse ring */}
             <circle
               cx="364"
               cy="46"
-              r="9"
-              fill="#057A55"
-              fillOpacity="0.14"
+              r="11"
+              fill="#047857"
+              fillOpacity="0.18"
               className="animate-pg-beacon"
             />
+            <circle cx="364" cy="46" r="3.5" fill="#047857" />
           </g>
 
-          {/* Minimal technical coordinates */}
+          {/* Technical coordinates */}
           <g
             fontFamily="var(--font-jetbrains-mono), monospace"
             fontSize="9.5"
-            fill="#737373"
+            fill="#525252"
             letterSpacing="0.12em"
           >
             <text x="16" y="324">FIG. 01 — INTEGRATED OPERATING MODEL</text>
-            <text x="464" y="324" textAnchor="end">
+            <text x="464" y="324" textAnchor="end" fill="#047857">
               {current.index} / 03
             </text>
           </g>
         </svg>
       </div>
 
-      {/* Caption + hairline interactive 3-pillar switcher */}
-      <div className="border-t border-[#E5E5E5] bg-[#FAFAFA] px-5 py-4">
-        <p className="min-h-[40px] text-xs leading-relaxed text-[#525252]">
+      {/* Caption strip */}
+      <div className="border-t border-[#D4E4DD] bg-[#F2F7F5] px-5 py-4">
+        <p className="min-h-[40px] text-xs leading-relaxed text-[#0A0A0A]/80">
           {current.caption}
         </p>
       </div>
 
+      {/* Interactive 3-pillar switcher with confident emerald active state */}
       <div
         role="tablist"
         aria-label="Pacegro core pillars"
-        className="grid grid-cols-3 divide-x divide-[#E5E5E5] border-t border-[#E5E5E5] bg-white"
+        className="grid grid-cols-3 divide-x divide-[#D4E4DD] border-t border-[#D4E4DD] bg-white"
       >
         {(["finance", "technology", "growth"] as const).map((key) => {
           const item = PILLARS[key];
@@ -276,11 +287,11 @@ export function HeroVisual() {
               onClick={() => setActive(key)}
               className={`group flex cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors ${
                 selected
-                  ? "bg-[#0A0A0A] text-white"
-                  : "bg-white text-[#525252] hover:bg-[#F6F6F7] hover:text-[#0A0A0A]"
+                  ? "bg-[#047857] text-white"
+                  : "bg-white text-[#525252] hover:bg-[#F2F7F5] hover:text-[#047857]"
               }`}
             >
-              <span className="font-mono text-[10px] tracking-[0.12em] opacity-70">
+              <span className="font-mono text-[10px] tracking-[0.12em] opacity-80">
                 {item.index}
               </span>
               <span className="font-display text-xs font-medium tracking-wide uppercase">

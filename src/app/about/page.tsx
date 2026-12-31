@@ -18,8 +18,8 @@ export default function AboutPage() {
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            PACEGRO // ABOUT
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            PACEGRO {"//"} ABOUT
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             More than accounting. A partner in progress.
@@ -36,8 +36,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-                01 // THESIS
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+                01 {"//"} THESIS
               </p>
               <h2 className="mt-3 font-display text-2xl font-semibold text-[#0A0A0A] sm:text-3xl">
                 Why we built Pacegro.
@@ -66,8 +66,8 @@ export default function AboutPage() {
 
           {/* Operating Principles — Swiss hairline grid */}
           <div className="mt-20">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-              02 // OPERATING PRINCIPLES
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+              02 {"//"} OPERATING PRINCIPLES
             </p>
             <h2 className="mt-3 font-display text-2xl font-semibold text-[#0A0A0A] sm:text-3xl">
               How we work with leadership teams.
@@ -76,7 +76,7 @@ export default function AboutPage() {
             <div className="mt-10 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2">
               {principlesData.map((principle, idx) => (
                 <div key={principle.title} className="bg-white p-8">
-                  <span className="font-mono text-xs text-[#737373] tabular-nums">
+                  <span className="font-mono text-xs font-medium text-[#047857] tabular-nums">
                     0{idx + 1}
                   </span>
                   <h3 className="mt-4 font-display text-xl font-semibold text-[#0A0A0A]">
@@ -91,14 +91,14 @@ export default function AboutPage() {
           </div>
 
           {/* Leadership slot */}
-          <div className="mt-20 border border-[#0A0A0A] bg-[#0A0A0A] p-8 text-white sm:p-12">
+          <div className="mt-20 border border-[#0A0A0A] border-t-[3px] border-t-[#047857] bg-[#0A0A0A] p-8 text-white sm:p-12">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="flex items-center justify-center border border-white/15 bg-white/[0.03] p-10 lg:col-span-4">
                 <Logo inverted variant="stacked" />
               </div>
               <div className="lg:col-span-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
-                  03 // LEADERSHIP
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34D399]">
+                  03 {"//"} LEADERSHIP
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">
                   Senior expertise, directly on your team.
@@ -117,18 +117,18 @@ export default function AboutPage() {
       </section>
 
       {/* Approach summary */}
-      <section className="border-t border-[#E5E5E5] bg-[#F6F6F7] py-16 sm:py-20">
+      <section className="border-t border-[#D4E4DD] bg-[#F2F7F5] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            04 // METHODOLOGY
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            04 {"//"} METHODOLOGY
           </p>
           <h2 className="mt-3 font-display text-2xl font-semibold text-[#0A0A0A] sm:text-3xl">
             Clarity today. Growth tomorrow.
           </h2>
-          <div className="mt-8 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-px border border-[#D4E4DD] bg-[#D4E4DD] sm:grid-cols-2 lg:grid-cols-4">
             {approachSteps.map((step) => (
               <div key={step.number} className="bg-white p-6">
-                <span className="font-mono text-xs text-[#737373] tabular-nums">
+                <span className="font-mono text-xs font-medium text-[#047857] tabular-nums">
                   {step.number}
                 </span>
                 <h3 className="mt-3 font-display text-lg font-semibold text-[#0A0A0A]">

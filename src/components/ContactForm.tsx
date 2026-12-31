@@ -277,7 +277,7 @@ export function ContactForm() {
       />
 
       <div className="mb-8 border-b border-[#E5E5E5] pb-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
           DIRECT INQUIRY
         </p>
         <h2 className="mt-2 font-display text-2xl font-semibold text-[#0A0A0A]">
@@ -437,7 +437,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0A] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#047857] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#065F46] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? "Sending…" : "Send Message"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

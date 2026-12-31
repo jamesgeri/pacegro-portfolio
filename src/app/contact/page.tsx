@@ -19,8 +19,8 @@ export default function ContactPage() {
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            PACEGRO // CONTACT
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            PACEGRO {"//"} CONTACT
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Let’s build a stronger, smarter and more scalable business.
@@ -32,16 +32,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F6F7] py-16 sm:py-24">
+      <section className="bg-[#F2F7F5] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left column: Consultation Card + Direct Contact */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="border border-[#0A0A0A] bg-[#0A0A0A] p-8 text-white">
-                <div className="inline-flex h-10 w-10 items-center justify-center border border-white/20 bg-white/5 text-white">
+              <div className="border border-[#0A0A0A] border-t-[3px] border-t-[#047857] bg-[#0A0A0A] p-8 text-white">
+                <div className="inline-flex h-10 w-10 items-center justify-center border border-[#34D399]/30 bg-[#047857]/25 text-white">
                   <Calendar className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
                 </div>
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
+                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#34D399]">
                   EXECUTIVE DISCOVERY
                 </p>
                 <h2 className="mt-2 font-display text-xl font-semibold">
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 </h3>
                 <ul className="mt-4 space-y-3.5 text-sm text-[#525252]">
                   <li className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#0A0A0A]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#047857]" aria-hidden="true" />
                     <a
                       href={`mailto:${siteConfig.contactEmail}`}
                       className="font-medium text-[#0A0A0A] underline-offset-4 hover:underline"

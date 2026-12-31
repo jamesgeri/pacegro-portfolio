@@ -24,12 +24,12 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:pt-28">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#057A55]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2.5 border border-[#D4E4DD] bg-[#F2F7F5] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
                 <span>Finance</span>
-                <span className="text-[#D4D4D4]">/</span>
+                <span className="text-[#047857]/35">/</span>
                 <span>Technology</span>
-                <span className="text-[#D4D4D4]">/</span>
+                <span className="text-[#047857]/35">/</span>
                 <span>Growth</span>
               </div>
 
@@ -67,7 +67,7 @@ export default function HomePage() {
       </section>
 
       {/* ARCHITECTURAL PILLAR BAND */}
-      <section className="border-b border-[#1F1F1F] bg-[#0A0A0A] text-white">
+      <section className="border-t-2 border-t-[#047857] border-b border-b-[#1F1F1F] bg-[#0A0A0A] text-white">
         <div className="mx-auto grid max-w-6xl divide-y divide-white/12 px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             {
@@ -88,12 +88,10 @@ export default function HomePage() {
           ].map((pillar) => (
             <div key={pillar.index} className="py-7 md:px-8 md:first:pl-0 md:last:pr-0">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34D399]">
                   {pillar.index} {"//"} PILLAR
                 </span>
-                {pillar.index === "03" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#057A55]" aria-hidden="true" />
-                )}
+                <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
               </div>
               <h2 className="mt-2.5 font-display text-lg font-semibold text-white">
                 {pillar.title}
@@ -111,8 +109,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-                01 // SERVICES
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+                01 {"//"} SERVICES
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
                 Built for the next stage of your business.
@@ -134,18 +132,18 @@ export default function HomePage() {
                 href={`/services#${service.id}`}
                 className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA]"
               >
-                {/* Razor obsidian top hover rule */}
+                {/* Razor emerald top hover rule */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0A0A0A] transition-transform duration-200 group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#047857] transition-transform duration-200 group-hover:scale-x-100"
                 />
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.14em] text-[#737373]">
+                    <span className="font-mono text-[11px] tracking-[0.14em] text-[#047857]">
                       0{idx + 1} · {service.category.toUpperCase()}
                     </span>
-                    <div className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] text-[#0A0A0A] transition-colors group-hover:border-[#0A0A0A] group-hover:bg-[#0A0A0A] group-hover:text-white">
+                    <div className="inline-flex h-9 w-9 items-center justify-center border border-[#D4E4DD] bg-[#F2F7F5] text-[#047857] transition-colors group-hover:border-[#047857] group-hover:bg-[#047857] group-hover:text-white">
                       <ServiceIcon name={service.icon} className="h-4 w-4" />
                     </div>
                   </div>
@@ -171,13 +169,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. OUR APPROACH SECTION */}
-      <section className="border-y border-[#E5E5E5] bg-[#F6F6F7] py-20 sm:py-28">
+      {/* 3. OUR APPROACH SECTION — SUBTLE EMERALD-MIST FEATURE BAND */}
+      <section className="border-y border-[#D4E4DD] bg-[#F2F7F5] py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-                02 // OUR APPROACH
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+                02 {"//"} OUR APPROACH
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
                 Clarity today. Growth tomorrow.
@@ -189,7 +187,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px border border-[#D4E4DD] bg-[#D4E4DD] md:grid-cols-2 lg:grid-cols-4">
             {approachSteps.map((step, idx) => (
               <div
                 key={step.number}
@@ -197,12 +195,12 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
-                    <span className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] tabular-nums">
+                    <span className="font-display text-3xl font-semibold tracking-tight text-[#047857] tabular-nums">
                       {step.number}
                     </span>
                     <span
                       className={`h-2 w-2 ${
-                        idx === 3 ? "rounded-full bg-[#057A55]" : "bg-[#0A0A0A]"
+                        idx === 3 ? "rounded-full bg-[#047857]" : "bg-[#047857]/35"
                       }`}
                       aria-hidden="true"
                     />
@@ -228,8 +226,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-                03 // INDUSTRIES
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+                03 {"//"} INDUSTRIES
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl">
                 Tailored to how modern businesses operate.
@@ -252,10 +250,10 @@ export default function HomePage() {
                 className="group grid items-center gap-4 py-7 transition-colors hover:bg-[#FAFAFA] sm:px-4 md:grid-cols-12"
               >
                 <div className="flex items-baseline gap-4 md:col-span-4">
-                  <span className="font-mono text-xs text-[#737373] tabular-nums">
+                  <span className="font-mono text-xs font-medium text-[#047857] tabular-nums">
                     0{index + 1}
                   </span>
-                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
+                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
                     {industry.title}
                   </h3>
                 </div>
@@ -285,6 +283,10 @@ export default function HomePage() {
           aria-hidden="true"
           className="bg-pg-grid-dark pointer-events-none absolute inset-0 opacity-60"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 top-1/4 h-96 w-96 rounded-full bg-[#047857]/20 blur-3xl"
+        />
         {/* Subtle oversized PG hexagonal monogram watermark */}
         <Image
           src={`${basePath}/brand/pacegro-mark-white.png`}
@@ -299,8 +301,8 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
-                04 // ABOUT PACEGRO
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34D399]">
+                04 {"//"} ABOUT PACEGRO
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
                 More than accounting. A partner in progress.
@@ -366,7 +368,7 @@ export default function HomePage() {
                           {item.subtitle}
                         </p>
                       </div>
-                      <span className="font-mono text-xs text-white/45 tabular-nums">
+                      <span className="font-mono text-xs text-[#34D399] tabular-nums">
                         0{idx + 1}
                       </span>
                     </div>
@@ -377,7 +379,7 @@ export default function HomePage() {
                           className="flex items-start gap-2 text-xs leading-relaxed text-white/75"
                         >
                           <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#057A55]"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34D399]"
                             aria-hidden="true"
                           />
                           <span>{pt}</span>
@@ -398,8 +400,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-                  05 // INSIGHTS
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+                  05 {"//"} INSIGHTS
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
                   Perspectives on modern finance & technology.
@@ -423,10 +425,10 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#737373]">
-                      <span className="text-[#0A0A0A]">{post.category}</span>
+                      <span className="text-[#047857]">{post.category}</span>
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
+                    <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
                       {post.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#525252]">

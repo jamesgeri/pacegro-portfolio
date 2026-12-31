@@ -110,11 +110,11 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         closedby="any"
         className="overflow-hidden"
       >
-        <div className="flex items-start justify-between border-b border-[#E5E5E5] bg-[#FAFAFA] px-6 py-5">
+        <div className="flex items-start justify-between border-b border-[#D4E4DD] bg-[#F2F7F5] px-6 py-5">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#057A55]" aria-hidden="true" />
-              PACEGRO // CONSULTATION
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+              PACEGRO {"//"} CONSULTATION
             </p>
             <h1
               id="booking-dialog-title"
@@ -198,7 +198,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                   href="/contact#inquiry-form"
                   onClick={closeBooking}
                   autoFocus
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[2px] bg-[#047857] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#065F46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857]"
                 >
                   Request a Time via Inquiry Form
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

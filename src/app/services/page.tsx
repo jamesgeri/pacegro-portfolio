@@ -20,8 +20,8 @@ export default function ServicesPage() {
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            PACEGRO // SERVICES
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            PACEGRO {"//"} SERVICES
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Built for the next stage of your business.
@@ -36,7 +36,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525252] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                className="border border-[#D4E4DD] bg-[#F2F7F5] px-3.5 py-1.5 font-mono text-[11px] text-[#0A0A0A] transition-colors hover:border-[#047857] hover:bg-[#047857] hover:text-white"
               >
                 0{idx + 1} · {service.title}
               </a>
@@ -45,21 +45,21 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F6F7] py-16 sm:py-24">
+      <section className="bg-[#F2F7F5] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl space-y-6 px-6">
           {servicesData.map((service, index) => (
             <article
               key={service.id}
               id={service.id}
-              className="scroll-mt-24 border border-[#E5E5E5] bg-white p-7 sm:p-10"
+              className="scroll-mt-24 border border-[#D4E4DD] bg-white p-7 sm:p-10"
             >
               <div className="grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center border border-[#0A0A0A] bg-[#0A0A0A] text-white">
+                    <div className="inline-flex h-10 w-10 items-center justify-center border border-[#047857] bg-[#047857] text-white">
                       <ServiceIcon name={service.icon} className="h-4 w-4" />
                     </div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
                       0{index + 1} {"//"} {service.category}
                     </span>
                   </div>
@@ -71,8 +71,8 @@ export default function ServicesPage() {
                     {service.overview}
                   </p>
 
-                  <div className="mt-6 border-l-2 border-[#0A0A0A] bg-[#FAFAFA] px-4 py-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#737373]">
+                  <div className="mt-6 border-l-2 border-[#047857] bg-[#F2F7F5] px-4 py-3.5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#047857]">
                       Ideal For
                     </p>
                     <p className="mt-1 text-sm text-[#0A0A0A]">

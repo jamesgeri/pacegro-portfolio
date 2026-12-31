@@ -56,7 +56,7 @@ export default async function InsightArticlePage({
 
           <header className="mt-8 border-b border-[#E5E5E5] pb-8">
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-              <span className="border border-[#0A0A0A] px-2.5 py-0.5 text-[#0A0A0A]">
+              <span className="border border-[#D4E4DD] bg-[#F2F7F5] px-2.5 py-0.5 text-[#047857]">
                 {post.category}
               </span>
               <span className="text-[#737373]">{post.formattedDate}</span>

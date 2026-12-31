@@ -21,8 +21,8 @@ export default function InsightsPage() {
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
-            PACEGRO // INSIGHTS
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+            PACEGRO {"//"} INSIGHTS
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Perspectives on finance, systems, and sustainable growth.
@@ -44,16 +44,16 @@ export default function InsightsPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0A0A0A] transition-transform duration-200 group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#047857] transition-transform duration-200 group-hover:scale-x-100"
                 />
 
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em]">
-                    <span className="text-[#0A0A0A]">{post.category}</span>
+                    <span className="text-[#047857]">{post.category}</span>
                     <span className="text-[#737373]">{post.readTime}</span>
                   </div>
 
-                  <h2 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
+                  <h2 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
                     <Link href={`/insights/${post.slug}`}>{post.title}</Link>
                   </h2>
 

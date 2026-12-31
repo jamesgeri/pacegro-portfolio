@@ -17,10 +17,10 @@ export function ConsultationButton({
 
   const variantClasses =
     variant === "inverted"
-      ? "bg-white text-[#0A0A0A] hover:bg-[#E5E5E5] focus-visible:outline-white"
+      ? "bg-[#047857] text-white hover:bg-[#059669] focus-visible:outline-white"
       : variant === "outline"
-        ? "border border-[#0A0A0A]/20 bg-white text-[#0A0A0A] hover:border-[#0A0A0A] hover:bg-[#FAFAFA] focus-visible:outline-[#0A0A0A]"
-        : "bg-[#0A0A0A] text-white hover:bg-[#262626] focus-visible:outline-[#0A0A0A]";
+        ? "border border-[#0A0A0A]/20 bg-white text-[#0A0A0A] hover:border-[#047857] hover:bg-[#F2F7F5] hover:text-[#047857] focus-visible:outline-[#047857]"
+        : "bg-[#047857] text-white hover:bg-[#065F46] focus-visible:outline-[#047857]";
 
   return (
     <button
