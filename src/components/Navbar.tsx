@@ -28,7 +28,7 @@ export function Navbar() {
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
           aria-label="PACEGRO Home"
         >
-          <Logo />
+          <Logo animated />
         </Link>
 
         {/* Desktop Nav */}

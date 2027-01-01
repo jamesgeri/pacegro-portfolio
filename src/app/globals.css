@@ -250,3 +250,45 @@ dialog::backdrop {
     animation: none;
   }
 }
+
+/* Infinite forest-green light trace traveling through the top-left PG logo */
+@keyframes pg-logo-trace {
+  0% {
+    stroke-dashoffset: 118;
+  }
+  100% {
+    stroke-dashoffset: -18;
+  }
+}
+
+.pg-logo-pulse {
+  stroke-dasharray: 16 120;
+  stroke-dashoffset: 118;
+  animation: pg-logo-trace 4.2s linear infinite;
+}
+
+.pg-logo-core {
+  stroke-dasharray: 5 131;
+  stroke-dashoffset: 118;
+  animation: pg-logo-trace 4.2s linear infinite;
+}
+
+.pg-logo-delay-1 {
+  animation-delay: -1.4s;
+}
+
+.pg-logo-delay-2 {
+  animation-delay: -2.8s;
+}
+
+.pg-logo-delay-3 {
+  animation-delay: -0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-logo-pulse,
+  .pg-logo-core {
+    animation: none;
+    opacity: 0;
+  }
+}
