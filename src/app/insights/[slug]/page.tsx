@@ -53,7 +53,6 @@ export default async function InsightArticlePage({
     .filter((item) => item.slug !== post.slug)
     .slice(0, 2);
   const articleJsonLd = {
-  const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
