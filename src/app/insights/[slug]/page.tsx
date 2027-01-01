@@ -119,7 +119,6 @@ export default async function InsightArticlePage({
           />
         </div>
       </article>
-      </article>
       {relatedPosts.length > 0 && (
         <section className="border-t border-[#E5E5E5] bg-[#FAFAFA] py-14 sm:py-16">
           <div className="mx-auto max-w-3xl px-6">
