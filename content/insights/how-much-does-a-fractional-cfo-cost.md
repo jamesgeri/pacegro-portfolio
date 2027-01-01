@@ -25,7 +25,7 @@ By comparison, a full-time US CFO typically carries **$250,000–$400,000+ in ba
 
 1. **Multi-entity or multi-channel complexity:** Consolidating subsidiaries, inventory across warehouses, or multichannel e-commerce payouts requires more architecture than a single-entity services business.
 2. **State of your books and systems:** Clean, timely monthly financials let your advisor focus immediately on strategy. If the underlying chart of accounts or ERP stack needs cleanup first, initial onboarding requires more lift.
-3. **Capital events and board cadence:** Active debt/equity raises, lender covenant reporting, or monthly board decks naturally increase senior involvement and scenario modeling.
+3. **Capital events and board cadence:** Active debt/equity raises, lender covenant reporting, or monthly board decks naturally increase leadership involvement and scenario modeling.
 4. **Integrated finance + technology scope:** Pairing fractional CFO guidance with [financial systems & AI automation](/services#technology) reduces manual work over time—often lowering ongoing operating cost compared to adding back-office headcount.
 
 ## How to Evaluate ROI
