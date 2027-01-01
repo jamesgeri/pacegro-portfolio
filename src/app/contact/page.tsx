@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Calendar, Check, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/ContactForm";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { ConsultationButton } from "@/components/ConsultationButton";
 
 export const metadata: Metadata = {
@@ -33,6 +34,24 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-[#F2F7F5] py-16 sm:py-24">
+        <div className="mx-auto mb-10 max-w-6xl px-6">
+          <div className="grid gap-px border border-[#D4E4DD] bg-[#D4E4DD] sm:grid-cols-3">
+            {[
+              { step: "01", title: "Book or send a note", text: "Choose a time directly or share quick context below." },
+              { step: "02", title: "30-min discovery call", text: "Speak directly with James—no sales handoffs." },
+              { step: "03", title: "Clear scope & next steps", text: "Leave with practical priorities and transparent options." },
+            ].map((item) => (
+              <div key={item.step} className="bg-white px-5 py-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#047857] tabular-nums">
+                  {item.step} {"//"} {item.title}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#525252]">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left column: Consultation Card + Direct Contact */}
@@ -59,7 +78,7 @@ export default function ContactPage() {
                       className="flex items-start gap-2.5 text-xs leading-relaxed text-white/75"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]"
                         aria-hidden="true"
                       />
                       <span>{detail}</span>
@@ -87,6 +106,7 @@ export default function ContactPage() {
                     >
                       {siteConfig.contactEmail}
                     </a>
+                    <CopyEmailButton email={siteConfig.contactEmail} />
                   </li>
                   <li className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-[#737373]" aria-hidden="true" />

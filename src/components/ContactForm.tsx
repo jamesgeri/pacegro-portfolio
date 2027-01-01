@@ -259,7 +259,7 @@ export function ContactForm() {
       id="inquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="border border-[#E5E5E5] bg-white p-6 sm:p-10"
+      className="scroll-mt-24 border border-[#E5E5E5] bg-white p-6 sm:p-10"
     >
       <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
@@ -301,7 +301,7 @@ export function ContactForm() {
             htmlFor="contact-name"
             className="block text-sm font-medium text-[#0A0A0A]"
           >
-            Full name <span className="text-[#057A55]">*</span>
+            Full name <span className="text-[#047857]">*</span>
           </label>
           <input
             id="contact-name"
@@ -325,7 +325,7 @@ export function ContactForm() {
             htmlFor="contact-email"
             className="block text-sm font-medium text-[#0A0A0A]"
           >
-            Work email <span className="text-[#057A55]">*</span>
+            Work email <span className="text-[#047857]">*</span>
           </label>
           <input
             id="contact-email"
@@ -405,7 +405,7 @@ export function ContactForm() {
           htmlFor="contact-message"
           className="block text-sm font-medium text-[#0A0A0A]"
         >
-          How can we help? <span className="text-[#057A55]">*</span>
+          How can we help? <span className="text-[#047857]">*</span>
         </label>
         <textarea
           id="contact-message"

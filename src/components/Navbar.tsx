@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -12,6 +12,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   const isActive = (href: string) => {
     const cleanPath = pathname.replace(/\/$/, "") || "/";
@@ -20,8 +21,32 @@ export function Navbar() {
     return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`);
   };
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [mobileOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5E5E5] bg-white/92 backdrop-blur-md">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-[#E5E5E5] bg-white/92 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-[74px] max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
@@ -70,21 +95,34 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#E5E5E5] bg-white text-[#0A0A0A] md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+        {/* Mobile quick Book CTA + menu button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              openBooking();
+            }}
+            className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-[2px] bg-[#047857] px-3 text-xs font-medium text-white transition-colors hover:bg-[#065F46]"
+          >
+            Book
+            <ArrowUpRight className="h-3.5 w-3.5 text-white/85" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#E5E5E5] bg-white text-[#0A0A0A]"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Panel */}

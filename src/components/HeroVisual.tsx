@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 type PillarKey = "finance" | "technology" | "growth";
 
@@ -263,10 +265,22 @@ export function HeroVisual() {
       </div>
 
       {/* Caption strip */}
-      <div className="border-t border-[#D4E4DD] bg-[#F2F7F5] px-5 py-4">
+      <div
+        id={`hero-panel-${active}`}
+        role="tabpanel"
+        aria-labelledby={`hero-tab-${active}`}
+        className="flex items-center justify-between gap-4 border-t border-[#D4E4DD] bg-[#F2F7F5] px-5 py-4"
+      >
         <p className="min-h-[40px] text-xs leading-relaxed text-[#0A0A0A]/80">
           {current.caption}
         </p>
+        <Link
+          href={`/services#${active}`}
+          className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#047857] underline-offset-4 hover:underline"
+        >
+          Explore
+          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+        </Link>
       </div>
 
       {/* Interactive 3-pillar switcher with confident emerald active state */}
@@ -282,6 +296,22 @@ export function HeroVisual() {
             <button
               key={key}
               type="button"
+              id={`hero-tab-${key}`}
+              aria-controls={`hero-panel-${key}`}
+              tabIndex={selected ? 0 : -1}
+              onKeyDown={(e) => {
+                const keys: PillarKey[] = ["finance", "technology", "growth"];
+                const i = keys.indexOf(key);
+                if (e.key === "ArrowRight") {
+                  const nextKey = keys[(i + 1) % keys.length];
+                  setActive(nextKey);
+                  document.getElementById(`hero-tab-${nextKey}`)?.focus();
+                } else if (e.key === "ArrowLeft") {
+                  const prevKey = keys[(i - 1 + keys.length) % keys.length];
+                  setActive(prevKey);
+                  document.getElementById(`hero-tab-${prevKey}`)?.focus();
+                }
+              }}
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(key)}

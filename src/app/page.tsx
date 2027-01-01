@@ -99,7 +99,7 @@ export default function HomePage() {
             <div key={pillar.index} className="py-7 md:px-8 md:first:pl-0 md:last:pr-0">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34D399]">
-                  {pillar.index} {"//"} PILLAR
+                  CORE PILLAR
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
               </div>
@@ -128,7 +128,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
+              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#047857] hover:text-[#047857]"
             >
               View full capabilities
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -245,7 +245,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/industries"
-              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
+              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#047857] hover:text-[#047857]"
             >
               Explore industry expertise
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -419,7 +419,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/insights"
-                className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
+                className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#047857] hover:text-[#047857]"
               >
                 All insights
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

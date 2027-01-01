@@ -99,7 +99,7 @@ export default function ServicesPage() {
                           className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]"
                             aria-hidden="true"
                           />
                           <span>{item}</span>

@@ -27,9 +27,9 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
               <span>Finance</span>
-              <span className="h-1 w-1 rounded-full bg-[#057A55]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#047857]" aria-hidden="true" />
               <span>Technology</span>
-              <span className="h-1 w-1 rounded-full bg-[#057A55]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#047857]" aria-hidden="true" />
               <span>Growth</span>
             </div>
           </div>

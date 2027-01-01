@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getInsightBySlug, getInsightSlugs } from "@/lib/insights";
+import { ArrowUpRight } from "lucide-react";
+import { getAllInsights, getInsightBySlug, getInsightSlugs } from "@/lib/insights";
 import { CtaBand } from "@/components/CtaBand";
 
 export function generateStaticParams() {
@@ -48,6 +49,10 @@ export default async function InsightArticlePage({
   }
 
   const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const relatedPosts = getAllInsights()
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 2);
+  const articleJsonLd = {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -115,6 +120,38 @@ export default async function InsightArticlePage({
           />
         </div>
       </article>
+      </article>
+      {relatedPosts.length > 0 && (
+        <section className="border-t border-[#E5E5E5] bg-[#FAFAFA] py-14 sm:py-16">
+          <div className="mx-auto max-w-3xl px-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
+              READ NEXT
+            </p>
+            <div className="mt-6 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2">
+              {relatedPosts.map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/insights/${related.slug}`}
+                  className="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#FAFAFA]"
+                >
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#047857]">
+                      {related.category} · {related.readTime}
+                    </span>
+                    <h2 className="mt-3 font-display text-lg font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
+                      {related.title}
+                    </h2>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1 font-mono text-[11px] text-[#525252] group-hover:text-[#047857]">
+                    Read article
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <CtaBand
         heading="Putting these ideas into practice?"

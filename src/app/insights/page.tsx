@@ -38,9 +38,10 @@ export default function InsightsPage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
-              <article
+              <Link
                 key={post.slug}
-                className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA]"
+                href={`/insights/${post.slug}`}
+                className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#047857]"
               >
                 <span
                   aria-hidden="true"
@@ -54,7 +55,7 @@ export default function InsightsPage() {
                   </div>
 
                   <h2 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
-                    <Link href={`/insights/${post.slug}`}>{post.title}</Link>
+                    {post.title}
                   </h2>
 
                   <p className="mt-3 text-sm leading-relaxed text-[#525252]">
@@ -66,15 +67,12 @@ export default function InsightsPage() {
                   <span className="font-mono text-[11px] text-[#737373]">
                     {post.formattedDate}
                   </span>
-                  <Link
-                    href={`/insights/${post.slug}`}
-                    className="inline-flex items-center gap-1 font-medium text-[#0A0A0A] transition-colors group-hover:text-[#057A55]"
-                  >
+                  <span className="inline-flex items-center gap-1 font-medium text-[#0A0A0A] transition-colors group-hover:text-[#047857]">
                     Read
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
