@@ -300,7 +300,7 @@ export function ContactForm() {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-name"
             className="block text-sm font-medium text-[#0A0A0A]"
@@ -314,7 +314,7 @@ export function ContactForm() {
             required
             minLength={2}
             autoComplete="name"
-            placeholder="Jordan Taylor"
+            placeholder="John Doe"
             data-error="contact-name-error"
             className="pg-input mt-1.5"
           />
@@ -324,7 +324,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-email"
             className="block text-sm font-medium text-[#0A0A0A]"
@@ -337,7 +337,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="jordan@company.com"
+            placeholder="john@company.com"
             aria-describedby="contact-email-hint"
             data-error="contact-email-error"
             className="pg-input mt-1.5"
@@ -354,7 +354,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-company"
             className="block text-sm font-medium text-[#0A0A0A]"
@@ -366,12 +366,12 @@ export function ContactForm() {
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder="Acme Holdings"
+            placeholder="Your company name"
             className="pg-input mt-1.5"
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-focus"
             className="block text-sm font-medium text-[#0A0A0A]"
@@ -382,7 +382,7 @@ export function ContactForm() {
             id="contact-focus"
             name="focus"
             defaultValue=""
-            className="pg-input mt-1.5"
+            className="pg-input mt-1.5 max-w-full truncate pr-8"
           >
             <option value="">Select an area…</option>
             <option value="Accounting & CFO Advisory">
@@ -393,6 +393,12 @@ export function ContactForm() {
             </option>
             <option value="FP&A & Growth Strategy">
               Growth — FP&A & Growth Strategy
+            </option>
+            <option value="Multiple areas / All of the above">
+              Multiple areas / All of the above
+            </option>
+            <option value="Other / Not sure yet">
+              Other / Not sure yet
             </option>
           </select>
         </div>
@@ -409,15 +415,14 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           required
-          minLength={10}
           rows={4}
-          placeholder="Share a brief overview of your business, current financial stack, or goals for the next 6–12 months."
+          placeholder="Share a brief overview of your business, current financial stack, or goals."
           data-error="contact-message-error"
           className="pg-input mt-1.5 resize-y"
         />
         <div id="contact-message-error" className="pg-error-msg">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Error: Please share at least a brief sentence (10+ characters).</span>
+          <span>Error: Please enter a message.</span>
         </div>
       </div>
 
