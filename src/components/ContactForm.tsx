@@ -332,11 +332,6 @@ export function ContactForm() {
             Work email <span className="text-[#057A55]">*</span>
           </label>
           <span
-            id="contact-email-hint"
-            className="mt-0.5 block font-mono text-[11px] text-[#737373]"
-          >
-            Format: name@company.com
-          </span>
           <input
             id="contact-email"
             name="email"
@@ -348,6 +343,11 @@ export function ContactForm() {
             data-error="contact-email-error"
             className="pg-input mt-1.5"
           />
+            id="contact-email-hint"
+            className="mt-1 block font-mono text-[11px] text-[#737373]"
+          >
+            Format: name@company.com
+          </span>
           <div id="contact-email-error" className="pg-error-msg">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Error: Enter a valid email address such as name@company.com.</span>
