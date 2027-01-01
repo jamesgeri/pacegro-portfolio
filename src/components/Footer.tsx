@@ -61,42 +61,26 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href="/services#accounting-financial-operations"
+                  href="/services#finance"
                   className="transition-colors hover:text-white"
                 >
-                  Accounting & Financial Ops
+                  Finance — Accounting & CFO Advisory
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services#fractional-cfo-advisory"
+                  href="/services#technology"
                   className="transition-colors hover:text-white"
                 >
-                  Fractional CFO & Advisory
+                  Technology — Systems & AI Automation
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services#financial-systems-implementation"
+                  href="/services#growth"
                   className="transition-colors hover:text-white"
                 >
-                  Financial Systems & ERP
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#ai-business-automation"
-                  className="transition-colors hover:text-white"
-                >
-                  AI & Business Automation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#financial-planning-analysis"
-                  className="transition-colors hover:text-white"
-                >
-                  FP&A & Performance Dashboards
+                  Growth — FP&A & Strategy
                 </Link>
               </li>
             </ul>
