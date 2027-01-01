@@ -16,8 +16,8 @@ export const siteConfig = {
      * Set NEXT_PUBLIC_CAL_URL (e.g. "https://cal.com/pacegro/consultation")
      * or replace the empty string below once your Cal.com or Calendly link is live.
      */
-    url: process.env.NEXT_PUBLIC_CAL_URL || "",
-    embedEnabled: Boolean(process.env.NEXT_PUBLIC_CAL_URL),
+    url: process.env.NEXT_PUBLIC_CAL_URL || "https://cal.com/pacegro/30min",
+    embedEnabled: true,
     fallbackCalExample: "https://cal.com/pacegro/consultation",
     sessionTitle: "30-Minute Executive Discovery Call",
     sessionDetails: [

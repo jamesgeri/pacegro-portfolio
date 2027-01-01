@@ -78,6 +78,11 @@ dialog:modal {
   box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.42);
 }
 
+dialog#consultation-dialog[data-cal-embed="true"]:modal {
+  max-width: min(95vw, 1020px);
+  max-height: 92vh;
+}
+
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;

@@ -19,6 +19,110 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
+type CalArgs = unknown[];
+
+interface CalApi {
+  (...args: CalArgs): void;
+  loaded?: boolean;
+  q?: CalArgs[];
+  ns?: Record<string, CalApi>;
+  config?: {
+    forwardQueryParams?: boolean;
+  };
+}
+
+declare global {
+  interface Window {
+    Cal?: CalApi;
+  }
+}
+
+const CAL_EMBED_SCRIPT_SRC = "https://app.cal.com/embed/embed.js";
+const CAL_NAMESPACE = "30min";
+const CAL_CONTAINER_ID = "my-cal-inline-30min";
+
+function getCalLink(bookingUrl: string): string {
+  try {
+    const parsed = new URL(bookingUrl);
+    return parsed.pathname.replace(/^\/+|\/+$/g, "") || "pacegro/30min";
+  } catch {
+    return bookingUrl.replace(/^\/+|\/+$/g, "") || "pacegro/30min";
+  }
+}
+
+function initCalInline(bookingUrl: string) {
+  if (typeof window === "undefined") return;
+
+  const calLink = getCalLink(bookingUrl);
+
+  const enqueue = (api: CalApi, ar: CalArgs) => {
+    if (!api.q) api.q = [];
+    api.q.push(ar);
+  };
+
+  if (!window.Cal) {
+    const calFn = function (...args: CalArgs) {
+      const cal = window.Cal;
+      if (!cal) return;
+
+      if (!cal.loaded) {
+        cal.ns = {};
+        cal.q = cal.q || [];
+        const script = document.createElement("script");
+        script.src = CAL_EMBED_SCRIPT_SRC;
+        script.async = true;
+        document.head.appendChild(script);
+        cal.loaded = true;
+      }
+
+      if (args[0] === "init") {
+        const namespace = args[1];
+        const nsApi = function (...nsArgs: CalArgs) {
+          enqueue(nsApi, nsArgs);
+        } as CalApi;
+        nsApi.q = [];
+
+        if (typeof namespace === "string") {
+          cal.ns = cal.ns || {};
+          cal.ns[namespace] = cal.ns[namespace] || nsApi;
+          enqueue(cal.ns[namespace], args);
+          enqueue(cal, ["initNamespace", namespace]);
+        } else {
+          enqueue(cal, args);
+        }
+        return;
+      }
+
+      enqueue(cal, args);
+    } as CalApi;
+
+    window.Cal = calFn;
+  }
+
+  const Cal = window.Cal;
+  Cal("init", CAL_NAMESPACE, { origin: "https://app.cal.com" });
+  Cal.config = Cal.config || {};
+  Cal.config.forwardQueryParams = true;
+
+  const ns = Cal.ns?.[CAL_NAMESPACE];
+  if (!ns) return;
+
+  ns("inline", {
+    elementOrSelector: `#${CAL_CONTAINER_ID}`,
+    config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+    calLink,
+  });
+
+  ns("ui", {
+    cssVarsPerTheme: {
+      light: { "cal-brand": "#047857" },
+      dark: { "cal-brand": "#e3e3e3" },
+    },
+    hideEventTypeDetails: false,
+    layout: "month_view",
+  });
+}
+
 interface BookingContextValue {
   openBooking: () => void;
   closeBooking: () => void;
@@ -35,12 +139,23 @@ export function useBooking() {
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const calInitializedRef = useRef(false);
+
+  const bookingUrl = siteConfig.booking.url;
+  const hasLiveBooking = Boolean(bookingUrl);
 
   const openBooking = useCallback(() => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
-  }, []);
+
+    if (hasLiveBooking && !calInitializedRef.current) {
+      calInitializedRef.current = true;
+      requestAnimationFrame(() => {
+        initCalInline(bookingUrl);
+      });
+    }
+  }, [bookingUrl, hasLiveBooking]);
 
   const closeBooking = useCallback(() => {
     const dialog = dialogRef.current;
@@ -95,9 +210,6 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const bookingUrl = siteConfig.booking.url;
-  const hasLiveBooking = Boolean(bookingUrl);
-
   return (
     <BookingContext.Provider value={{ openBooking, closeBooking }}>
       {children}
@@ -108,20 +220,24 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         id="consultation-dialog"
         aria-labelledby="booking-dialog-title"
         closedby="any"
+        data-cal-embed={hasLiveBooking ? "true" : undefined}
         className="overflow-hidden"
       >
         <div className="flex items-start justify-between border-b border-[#D4E4DD] bg-[#F2F7F5] px-6 py-5">
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[#047857]"
+                aria-hidden="true"
+              />
               PACEGRO {"//"} CONSULTATION
             </p>
-            <h1
+            <h2
               id="booking-dialog-title"
               className="mt-1.5 font-display text-xl font-semibold text-[#0A0A0A]"
             >
               {siteConfig.booking.sessionTitle}
-            </h1>
+            </h2>
           </div>
           <button
             type="button"
@@ -133,15 +249,19 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <div className="p-6">
+        <div
+          className={
+            hasLiveBooking
+              ? "max-h-[calc(92vh-96px)] overflow-y-auto p-4 sm:p-6"
+              : "p-6"
+          }
+        >
           {hasLiveBooking ? (
             <div className="space-y-4">
-              <div className="overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA]">
-                <iframe
-                  src={`${bookingUrl}?embed=true&layout=month_view`}
-                  title="Schedule a Consultation with Pacegro"
-                  className="h-[460px] w-full border-0"
-                  loading="lazy"
+              <div className="min-h-[540px] w-full overflow-hidden border border-[#E5E5E5] bg-white">
+                <div
+                  id={CAL_CONTAINER_ID}
+                  style={{ width: "100%", height: "100%", overflow: "scroll" }}
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#525252]">
@@ -150,7 +270,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                   href={bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A] underline underline-offset-4 hover:text-[#057A55]"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A] underline underline-offset-4 hover:text-[#047857]"
                 >
                   Open in {siteConfig.booking.provider}
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,7 +281,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-4 border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3.5 text-sm text-[#525252]">
                 <span className="inline-flex items-center gap-2 font-medium text-[#0A0A0A]">
-                  <Clock className="h-4 w-4 text-[#057A55]" aria-hidden="true" />
+                  <Clock className="h-4 w-4 text-[#047857]" aria-hidden="true" />
                   30 minutes · Video call
                 </span>
                 <span className="text-[#D4D4D4]" aria-hidden="true">
@@ -184,7 +304,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]"
                     >
                       <Check
-                        className="mt-1 h-4 w-4 shrink-0 text-[#057A55]"
+                        className="mt-1 h-4 w-4 shrink-0 text-[#047857]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -211,14 +331,6 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                   Email Directly
                 </a>
               </div>
-
-              <p className="font-mono text-[11px] leading-relaxed text-[#737373]">
-                Live scheduler ready: set{" "}
-                <code className="bg-[#F6F6F7] px-1.5 py-0.5 text-[#0A0A0A]">
-                  NEXT_PUBLIC_CAL_URL
-                </code>{" "}
-                with your Cal.com or Calendly link to embed instant booking here.
-              </p>
             </div>
           )}
         </div>
