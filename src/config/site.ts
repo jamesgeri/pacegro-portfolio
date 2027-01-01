@@ -43,7 +43,7 @@ export const siteConfig = {
   },
 
   social: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com",
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/jamesgeri/",
   },
 
   nav: [

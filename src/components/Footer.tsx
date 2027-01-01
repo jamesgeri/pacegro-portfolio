@@ -126,7 +126,15 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] tracking-[0.06em] text-white/45 sm:flex-row sm:items-center">
           <p>© {currentYear} {siteConfig.wordmark}. ALL RIGHTS RESERVED.</p>
-          <p>{siteConfig.location}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>{siteConfig.location}</p>
+            <Link
+              href="/privacy"
+              className="text-white/60 transition-colors hover:text-white"
+            >
+              PRIVACY POLICY
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

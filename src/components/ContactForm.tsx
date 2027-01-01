@@ -230,12 +230,8 @@ export function ContactForm() {
           Your inquiry is ready to send.
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-          Direct inbox delivery activates automatically once you add your free
-          Web3Forms key in{" "}
-          <code className="bg-[#F6F6F7] px-1.5 py-0.5 font-mono text-xs text-[#0A0A0A]">
-            NEXT_PUBLIC_WEB3FORMS_KEY
-          </code>
-          . Send your pre-filled inquiry right now in one click:
+          We couldn't submit directly right now, but your inquiry is
+          ready to send in one click via email:
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a

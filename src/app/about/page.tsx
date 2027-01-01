@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { approachSteps, principlesData } from "@/data/content";
 import { Logo } from "@/components/Logo";
+import { ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -104,12 +106,24 @@ export default function AboutPage() {
                   Leadership expertise, directly on your team.
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
-                  Every Pacegro engagement is led by experienced finance and
-                  systems advisors—never handed off to junior generalists. Swap
-                  this section with your founder bio, credentials (such as CPA,
-                  CFA, or prior CFO background), portrait, and LinkedIn link
-                  whenever ready.
+                  Every Pacegro engagement is led directly by{" "}
+                  <strong className="font-semibold text-white">James Geri</strong>{" "}
+                  and experienced finance and systems advisors—never handed off
+                  to junior generalists. We partner closely with founders and
+                  leadership teams to bring clear financial reporting, modern
+                  systems, and practical automation under one roof.
                 </p>
+                <div className="mt-6">
+                  <a
+                    href={siteConfig.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border border-white/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-white transition-colors hover:border-[#34D399] hover:text-[#34D399]"
+                  >
+                    Connect on LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
