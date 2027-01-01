@@ -331,7 +331,6 @@ export function ContactForm() {
           >
             Work email <span className="text-[#057A55]">*</span>
           </label>
-          <span
           <input
             id="contact-email"
             name="email"
@@ -343,6 +342,7 @@ export function ContactForm() {
             data-error="contact-email-error"
             className="pg-input mt-1.5"
           />
+          <span
             id="contact-email-hint"
             className="mt-1 block font-mono text-[11px] text-[#737373]"
           >
