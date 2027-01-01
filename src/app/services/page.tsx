@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Pacegro's six core capabilities across Accounting Operations, Fractional CFO Advisory, Financial Systems, AI Automation, FP&A, and Growth Strategy.",
+    "Explore Pacegro's three core capabilities across Finance (Accounting & CFO Advisory), Technology (Financial Systems & AI Automation), and Growth (FP&A & Growth Strategy).",
 };
 
 export default function ServicesPage() {
@@ -27,7 +27,7 @@ export default function ServicesPage() {
             Built for the next stage of your business.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
-            Whether you need rock-solid monthly accounting, senior CFO
+            Whether you need rock-solid monthly accounting, CFO
             leadership, a modernized ERP stack, or practical AI automation, our
             modular engagements adapt to your stage of growth.
           </p>
@@ -82,7 +82,7 @@ export default function ServicesPage() {
 
                   <div className="mt-6">
                     <ConsultationButton variant="outline">
-                      Discuss {service.title.split(" ")[0]} Needs
+                      Discuss {service.category} Needs
                     </ConsultationButton>
                   </div>
                 </div>

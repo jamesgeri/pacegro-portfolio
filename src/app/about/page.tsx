@@ -101,7 +101,7 @@ export default function AboutPage() {
                   03 {"//"} LEADERSHIP
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">
-                  Senior expertise, directly on your team.
+                  Leadership expertise, directly on your team.
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
                   Every Pacegro engagement is led by experienced finance and

@@ -385,23 +385,14 @@ export function ContactForm() {
             className="pg-input mt-1.5"
           >
             <option value="">Select an area…</option>
-            <option value="Accounting & Financial Operations">
-              Accounting & Financial Operations
+            <option value="Accounting & CFO Advisory">
+              Finance — Accounting & CFO Advisory
             </option>
-            <option value="Fractional CFO & Advisory">
-              Fractional CFO & Advisory
+            <option value="Financial Systems & AI Automation">
+              Technology — Financial Systems & AI Automation
             </option>
-            <option value="Financial Systems Implementation">
-              Financial Systems Implementation
-            </option>
-            <option value="AI & Business Automation">
-              AI & Business Automation
-            </option>
-            <option value="Financial Planning & Analysis">
-              Financial Planning & Analysis
-            </option>
-            <option value="Business Growth & Strategy">
-              Business Growth & Strategy
+            <option value="FP&A & Growth Strategy">
+              Growth — FP&A & Growth Strategy
             </option>
           </select>
         </div>

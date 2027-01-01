@@ -71,12 +71,9 @@ const jsonLd = {
   email: siteConfig.contactEmail,
   areaServed: "US",
   serviceType: [
-    "Accounting & Financial Operations",
-    "Fractional CFO & Advisory",
-    "Financial Systems Implementation",
-    "AI & Business Automation",
-    "Financial Planning & Analysis",
-    "Business Growth & Strategy",
+    "Accounting & CFO Advisory",
+    "Financial Systems & AI Automation",
+    "FP&A & Growth Strategy",
   ],
 };
 

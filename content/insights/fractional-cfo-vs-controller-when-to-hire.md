@@ -25,7 +25,7 @@ Asking a bookkeeper to build a three-statement scenario model rarely works. Equa
 
 For most companies between **$2M and $30M in revenue**, a fractional CFO paired with streamlined accounting operations delivers the ideal balance of rigor and leverage:
 
-1. **You need executive judgment without full-time overhead:** You want senior guidance on cash flow, margins, systems, and board strategy—not 40 hours a week of executive payroll.
+1. **You need executive judgment without full-time overhead:** You want leadership guidance on cash flow, margins, systems, and board strategy—not 40 hours a week of executive payroll.
 2. **You are modernizing systems and reporting at the same time:** An advisory partner who blends finance and technology can architect your ERP, dashboards, and forecast in parallel.
 3. **You are preparing for a milestone:** Whether raising capital, securing a credit facility, expanding into new channels, or preparing for an eventual exit, institutional polish matters long before diligence starts.
 

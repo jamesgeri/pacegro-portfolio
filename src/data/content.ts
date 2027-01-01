@@ -29,136 +29,70 @@ export interface IndustryItem {
 
 export const servicesData: ServiceItem[] = [
   {
-    id: "accounting-financial-operations",
-    title: "Accounting & Financial Operations",
+    id: "finance",
+    title: "Accounting & CFO Advisory",
     shortDescription:
-      "Bookkeeping, financial reporting and accounting process optimization.",
-    icon: "layers",
-    category: "Finance",
-    overview:
-      "Accurate, timely financials are the operating system of every durable company. We modernize close workflows, standardize charts of accounts, and build audit-ready reporting so leadership never flies blind.",
-    deliverables: [
-      "Monthly close management and GAAP-aligned financial reporting",
-      "Chart of accounts architecture and multi-entity consolidation",
-      "AP/AR workflow streamlining and automated bank reconciliations",
-      "Close-cycle documentation and internal control frameworks",
-    ],
-    outcomes: [
-      "Faster, predictable monthly close cycles",
-      "Clean financials ready for lenders, boards, and diligence",
-      "Zero manual spreadsheet reconciliation bottlenecks",
-    ],
-    idealFor: "Growing businesses outgrowing ad-hoc bookkeeping or delayed monthly financials.",
-  },
-  {
-    id: "fractional-cfo-advisory",
-    title: "Fractional CFO & Advisory",
-    shortDescription:
-      "Financial strategy, forecasting, budgeting and executive-level support.",
+      "Accounting operations, financial reporting, forecasting and fractional CFO leadership.",
     icon: "compass",
     category: "Finance",
     overview:
-      "Get senior financial leadership without the full-time executive overhead. We partner directly with founders and operators on cash management, capital allocation, board reporting, and strategic scenario planning.",
+      "Accurate financials and strategic leadership are the operating system of every durable company. We modernize monthly close workflows and partner directly with founders on cash management, forecasting, capital allocation, and board reporting—without full-time executive overhead.",
     deliverables: [
-      "Rolling 13-week cash flow and multi-year financial forecasts",
-      "Annual operating budgets and department-level accountability",
-      "Board decks, investor updates, and debt/equity raise readiness",
-      "Pricing, margin, and unit economics advisory",
+      "Monthly close management, GAAP-aligned reporting, and multi-entity consolidation",
+      "Chart of accounts architecture, AP/AR workflows, and automated reconciliations",
+      "Rolling 13-week cash flow forecasts, annual budgets, and scenario planning",
+      "Board decks, investor updates, debt/equity readiness, and margin advisory",
     ],
     outcomes: [
+      "Faster, predictable close cycles and audit-ready financials",
       "Confident hiring, pricing, and capital allocation decisions",
-      "Clear runway visibility under best-, base-, and downside cases",
-      "Institutional-grade financial narrative for stakeholders",
+      "Clear runway visibility and an institutional-grade financial narrative",
     ],
-    idealFor: "Founders and CEOs navigating inflection points, expansion, or capital planning.",
+    idealFor: "Growing businesses outgrowing ad-hoc bookkeeping or navigating expansion, inflection points, or capital planning.",
   },
   {
-    id: "financial-systems-implementation",
-    title: "Financial Systems Implementation",
+    id: "technology",
+    title: "Financial Systems & AI Automation",
     shortDescription:
-      "Accounting software, ERP systems and financial technology integration.",
+      "ERP systems, financial tech integration, intelligent workflows and automation.",
     icon: "cpu",
     category: "Technology",
     overview:
-      "Disconnected tools create silent operational drag. We architect, migrate, and integrate modern finance stacks—connecting ERP, billing, spend management, payroll, and banking into one reliable source of truth.",
+      "Disconnected tools and manual tasks create silent operational drag. We architect and integrate modern finance stacks—connecting ERP, billing, spend, payroll, and banking—while applying practical AI and automation to eliminate repetitive back-office work.",
     deliverables: [
-      "ERP and accounting platform selection, migration, and configuration",
-      "Spend management, corporate card, and AP automation rollouts",
-      "Billing, CRM, payroll, and inventory system integrations",
-      "Data hygiene standards and team enablement playbooks",
+      "ERP and accounting platform selection, migration, and system configuration",
+      "Spend management, corporate card, billing, CRM, and payroll integrations",
+      "Automated invoice processing, categorization, and exception routing",
+      "AI-assisted variance commentary and cross-functional reporting workflows",
     ],
     outcomes: [
-      "Real-time visibility across revenue, spend, and cash",
-      "Elimination of duplicate data entry across disconnected apps",
+      "Real-time visibility across revenue, spend, and cash with zero duplicate entry",
+      "Reclaimed hours every week and lower error rates in high-volume processes",
       "Scalable infrastructure that supports 3x–5x transaction volume",
     ],
-    idealFor: "Companies migrating off legacy setups or stitching together fragmented financial tools.",
+    idealFor: "Companies migrating off legacy tools or buried in manual processes who want connected, measurable automation.",
   },
   {
-    id: "ai-business-automation",
-    title: "AI & Business Automation",
+    id: "growth",
+    title: "FP&A & Growth Strategy",
     shortDescription:
-      "Intelligent workflows, process automation and operational efficiency.",
-    icon: "sparkles",
-    category: "Technology",
-    overview:
-      "We apply practical AI and deterministic automation where it actually moves the needle—eliminating repetitive back-office tasks, accelerating data extraction, and building reliable internal workflows with human oversight.",
-    deliverables: [
-      "Workflow audits to pinpoint high-ROI automation candidates",
-      "Automated invoice processing, categorization, and exception routing",
-      "AI-assisted variance commentary and executive reporting pipelines",
-      "Cross-functional workflow orchestration across finance and operations",
-    ],
-    outcomes: [
-      "Reclaimed hours every week across finance and ops teams",
-      "Lower error rates in high-volume administrative processes",
-      "Higher revenue per employee without sacrificing control",
-    ],
-    idealFor: "Teams buried in manual data handling who want pragmatic, measurable automation.",
-  },
-  {
-    id: "financial-planning-analysis",
-    title: "Financial Planning & Analysis",
-    shortDescription:
-      "Performance dashboards, profitability analysis and financial modeling.",
-    icon: "barChart",
-    category: "Growth",
-    overview:
-      "Numbers only create value when they inform action. We translate raw ledger and operational data into clear executive dashboards, cohort analyses, and driver-based models that illuminate what drives profit.",
-    deliverables: [
-      "Executive KPI dashboards with live variance tracking",
-      "Customer, product, channel, and SKU-level profitability analysis",
-      "Driver-based three-statement models and sensitivity scenarios",
-      "Monthly budget-vs-actual reviews with clear action items",
-    ],
-    outcomes: [
-      "Instant clarity on which products, clients, or channels generate margin",
-      "Faster response to cost creep or revenue shifts",
-      "Shared metrics language across leadership",
-    ],
-    idealFor: "Leadership teams ready to move from backward-looking reports to forward-looking decisions.",
-  },
-  {
-    id: "business-growth-strategy",
-    title: "Business Growth & Strategy",
-    shortDescription:
-      "Scalable financial infrastructure and strategic decision-making.",
+      "Performance dashboards, profitability modeling, and scalable growth strategy.",
     icon: "trendingUp",
     category: "Growth",
     overview:
-      "Sustainable growth requires aligning financial discipline with operational execution. We help leadership design scalable commercial models, evaluate expansion initiatives, and prepare the business for its next chapter.",
+      "Numbers create value when they drive action. We turn raw ledger and operational data into clear executive dashboards, profitability analyses, and driver-based models—aligning financial discipline with commercial execution to scale sustainably.",
     deliverables: [
-      "Growth initiative ROI modeling and market expansion analysis",
-      "Operating cadence design and leadership KPI alignment",
-      "M&A readiness, buy-side/sell-side financial preparation",
-      "Long-term enterprise value and margin expansion roadmaps",
+      "Executive KPI dashboards with live variance tracking and monthly BvA reviews",
+      "Customer, product, channel, and SKU-level profitability analysis",
+      "Driver-based three-statement models and growth initiative ROI scenarios",
+      "M&A readiness, operating cadence design, and margin expansion roadmaps",
     ],
     outcomes: [
+      "Instant clarity on which products, clients, or channels generate margin",
       "Disciplined expansion backed by rigorous unit economics",
-      "Stronger EBITDA and enterprise valuation multiples",
-      "A clear, repeatable path from current scale to next milestone",
+      "Stronger EBITDA, shared leadership metrics, and higher enterprise value",
     ],
-    idealFor: "Owners and executives building toward a major growth milestone, acquisition, or exit.",
+    idealFor: "Leadership teams ready to move from backward-looking reports to forward-looking decisions and major growth milestones.",
   },
 ];
 

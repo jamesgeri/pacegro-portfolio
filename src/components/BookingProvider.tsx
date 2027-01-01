@@ -169,7 +169,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-[#525252]" aria-hidden="true" />
-                  No obligation · Senior advisory partner
+                  No obligation · Leadership advisory partner
                 </span>
               </div>
 
