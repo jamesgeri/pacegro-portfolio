@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Calendar, Check, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar, Check, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/ContactForm";
 import { ConsultationButton } from "@/components/ConsultationButton";
@@ -91,6 +91,17 @@ export default function ContactPage() {
                   <li className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-[#737373]" aria-hidden="true" />
                     <span>{siteConfig.location}</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <ArrowUpRight className="h-4 w-4 text-[#047857]" aria-hidden="true" />
+                    <a
+                      href={siteConfig.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#0A0A0A] underline-offset-4 hover:underline"
+                    >
+                      linkedin.com/company/pacegro
+                    </a>
                   </li>
                 </ul>
               </div>

@@ -82,6 +82,7 @@ const jsonLd = {
   description: siteConfig.description,
   email: siteConfig.contactEmail,
   areaServed: "US",
+  sameAs: [siteConfig.social.linkedin],
   serviceType: [
     "Accounting & CFO Advisory",
     "Financial Systems & AI Automation",

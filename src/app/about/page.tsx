@@ -134,12 +134,12 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-6">
                   <a
-                    href={siteConfig.social.linkedin}
+                    href={siteConfig.social.founderLinkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 border border-white/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-white transition-colors hover:border-[#34D399] hover:text-[#34D399]"
                   >
-                    Connect on LinkedIn
+                    Connect with James on LinkedIn
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>

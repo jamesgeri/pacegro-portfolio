@@ -43,7 +43,8 @@ export const siteConfig = {
   },
 
   social: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/jamesgeri/",
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/pacegro",
+    founderLinkedin: "https://www.linkedin.com/in/jamesgeri/",
   },
 
   nav: [
