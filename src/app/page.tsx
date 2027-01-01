@@ -38,7 +38,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 font-display text-lg font-medium tracking-[-0.015em] text-[#0A0A0A] sm:text-xl">
-                Financial expertise. Intelligent technology. Sustainable growth.
+                Fractional CFO leadership, ERP systems, and AI automation for growing US businesses.
               </p>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#525252] sm:text-[1.0625rem]">
@@ -57,6 +57,16 @@ export default function HomePage() {
                   Explore Our Services
                 </Link>
               </div>
+              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.04em] text-[#737373]">
+                <span>No obligation · Call directly with leadership</span>
+                <span aria-hidden="true" className="text-[#D4D4D4]">/</span>
+                <Link
+                  href="/contact#inquiry-form"
+                  className="text-[#0A0A0A] underline decoration-[#047857]/50 underline-offset-4 transition-colors hover:text-[#047857]"
+                >
+                  Or send a quick message
+                </Link>
+              </p>
             </div>
 
             <div className="lg:col-span-6">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { getInsightBySlug, getInsightSlugs } from "@/lib/insights";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -21,11 +22,15 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/insights/${slug}/`,
+    },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.excerpt,
       publishedTime: post.date,
+      images: ["/brand/pacegro-og.png"],
     },
   };
 }
@@ -42,8 +47,33 @@ export default async function InsightArticlePage({
     notFound();
   }
 
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: {
+      "@type": "Organization",
+      name: post.author,
+      url: baseUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.wordmark,
+      url: baseUrl,
+    },
+    image: `${baseUrl}/brand/pacegro-og.png`,
+    mainEntityOfPage: `${baseUrl}/insights/${post.slug}/`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <article className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <Link

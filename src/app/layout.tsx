@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.wordmark}`,
   },
   description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "fractional CFO",
     "financial advisory",
@@ -50,11 +53,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.wordmark,
     title: `${siteConfig.wordmark} — Move your business forward.`,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/brand/pacegro-og.png",
+        width: 1200,
+        height: 630,
+        alt: "PACEGRO — Financial Advisory & Technology Consulting",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.wordmark} — Financial Advisory & Technology Consulting`,
     description: siteConfig.description,
+    images: ["/brand/pacegro-og.png"],
   },
   verification: siteConfig.analytics.googleSiteVerification
     ? { google: siteConfig.analytics.googleSiteVerification }

@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getInsightSlugs } from "@/lib/insights";
+import { getAllInsights } from "@/lib/insights";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const now = new Date();
+  const insights = getAllInsights();
+  const latestPostDate = insights[0]?.date
+    ? new Date(`${insights[0].date}T00:00:00Z`)
+    : new Date();
 
   const staticRoutes = [
     "",
@@ -18,17 +21,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
   ].map((route) => ({
     url: `${baseUrl}${route}/`,
-    lastModified: now,
+    lastModified: latestPostDate,
     changeFrequency: "monthly" as const,
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  const insightRoutes = getInsightSlugs().map((slug) => ({
-    url: `${baseUrl}/insights/${slug}/`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const insightRoutes = insights.map((post) => {
+    const parsed = new Date(`${post.date}T00:00:00Z`);
+    return {
+      url: `${baseUrl}/insights/${post.slug}/`,
+      lastModified: Number.isNaN(parsed.getTime()) ? latestPostDate : parsed,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    };
+  });
 
   return [...staticRoutes, ...insightRoutes];
 }

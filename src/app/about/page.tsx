@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { approachSteps, principlesData } from "@/data/content";
-import { Logo } from "@/components/Logo";
+import Image from "next/image";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CtaBand } from "@/components/CtaBand";
@@ -95,8 +96,26 @@ export default function AboutPage() {
           {/* Leadership slot */}
           <div className="mt-20 border border-[#0A0A0A] border-t-[3px] border-t-[#047857] bg-[#0A0A0A] p-8 text-white sm:p-12">
             <div className="grid items-center gap-10 lg:grid-cols-12">
-              <div className="flex items-center justify-center border border-white/15 bg-white/[0.03] p-10 lg:col-span-4">
-                <Logo inverted variant="stacked" />
+              <div className="lg:col-span-4">
+                <div className="overflow-hidden border border-white/15 border-t-2 border-t-[#047857] bg-[#141414]">
+                  <Image
+                    src={`${basePath}/brand/james-geri.jpg`}
+                    alt="James Geri — Pacegro Leadership"
+                    width={800}
+                    height={800}
+                    unoptimized
+                    priority
+                    className="aspect-square w-full object-cover object-top"
+                  />
+                  <div className="border-t border-white/12 px-4 py-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white">
+                      James Geri
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#34D399]">
+                      Leadership · Pacegro
+                    </p>
+                  </div>
+                </div>
               </div>
               <div className="lg:col-span-8">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#34D399]">

@@ -17,8 +17,8 @@ export function CtaBand({
   heading = "Your next stage starts here.",
   description = "Let’s build a stronger, smarter and more scalable business.",
   buttonLabel = "Schedule a Consultation",
-  secondaryHref,
-  secondaryLabel,
+  secondaryHref = "/contact#inquiry-form",
+  secondaryLabel = "Send a Message",
 }: CtaBandProps) {
   const { openBooking } = useBooking();
 
