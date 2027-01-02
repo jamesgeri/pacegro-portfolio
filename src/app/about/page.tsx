@@ -134,10 +134,9 @@ export default function AboutPage() {
                 </p>
                 <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-white/80">
                   {[
-                    { label: "9+ years in finance & operations", detail: "partnering directly with founders on growth, profitability, and strategic decisions." },
-                    { label: "Hands-on operating leadership", detail: "led finance and ops for a $10M+ luxury consumer brand—helping drive 30% YoY e-commerce growth while cutting operating expenses by 30%." },
-                    { label: "Public accounting foundation", detail: "audits and financial reviews at Moss Adams ($10M–$1B+ companies) and Szabo Accountancy across reporting and internal controls." },
-                    { label: "Education & exams", detail: "UC Santa Cruz, Business Management Economics (Finance) · Passed FINRA SIE & Series 63." },
+                    { label: "10 years in finance & operations", detail: "partnering directly with founders and business owners on growth, profitability, and strategic decisions." },
+                    { label: "Hands-on operating leadership", detail: "led finance and ops in consumer brands—helping drive growth while cutting operating expenses." },
+                    { label: "Public accounting foundation", detail: "grounded in financial reporting, reconciliations, and disciplined operational controls across growing businesses." },
                   ].map((item) => (
                     <li key={item.label} className="flex items-start gap-2.5">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
@@ -149,10 +148,10 @@ export default function AboutPage() {
                 </ul>
                 <div className="mt-5 border-t border-white/12 pt-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                    Core Systems &amp; Analytics
+                    Platforms &amp; Stack
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {["Excel", "SQL", "Tableau", "QuickBooks", "Shopify", "Amazon Seller Central", "ADP"].map((tool) => (
+                    {["QuickBooks", "Xero", "NetSuite", "Stripe", "Shopify", "Ramp", "Bill.com", "Gusto", "ADP", "Excel", "SQL", "Tableau", "Power BI", "Zapier"].map((tool) => (
                       <span
                         key={tool}
                         className="border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white/75"
