@@ -275,7 +275,7 @@ export function HeroVisual() {
           {current.caption}
         </p>
         <Link
-          href={`/services#${active}`}
+          href={`/services/${active}`}
           className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#047857] underline-offset-4 hover:underline"
         >
           Explore

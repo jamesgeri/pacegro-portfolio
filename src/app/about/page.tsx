@@ -4,10 +4,14 @@ import Image from "next/image";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { PlatformEcosystem } from "@/components/PlatformEcosystem";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: {
+    canonical: "/about/",
+  },
   description:
     "More than accounting. Pacegro brings finance, technology, and business strategy together to help companies operate smarter and grow with confidence.",
 };
@@ -146,21 +150,7 @@ export default function AboutPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 border-t border-white/12 pt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                    Platforms &amp; Stack
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {["QuickBooks", "Xero", "NetSuite", "Stripe", "Shopify", "Ramp", "Bill.com", "Gusto", "ADP", "Excel", "SQL", "Tableau", "Power BI", "Zapier"].map((tool) => (
-                      <span
-                        key={tool}
-                        className="border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white/75"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <PlatformEcosystem variant="dark" />
                 <div className="mt-6">
                   <a
                     href={siteConfig.social.founderLinkedin}

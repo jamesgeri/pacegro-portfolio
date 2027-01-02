@@ -32,9 +32,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.wordmark}`,
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
   keywords: [
     "fractional CFO",
     "financial advisory",

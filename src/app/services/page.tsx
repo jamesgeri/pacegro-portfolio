@@ -3,12 +3,18 @@ import { Check } from "lucide-react";
 import { servicesData } from "@/data/content";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ConsultationButton } from "@/components/ConsultationButton";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { PlatformEcosystem } from "@/components/PlatformEcosystem";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Fractional CFO, ERP Systems & AI Automation Services",
+  alternates: {
+    canonical: "/services/",
+  },
   description:
-    "Explore Pacegro's three core capabilities across Finance (Accounting & CFO Advisory), Technology (Financial Systems & AI Automation), and Growth (FP&A & Growth Strategy).",
+    "Accounting & fractional CFO advisory, financial systems & AI automation, and FP&A growth strategy for growing US businesses.",
 };
 
 export default function ServicesPage() {
@@ -84,6 +90,13 @@ export default function ServicesPage() {
                     <ConsultationButton variant="outline">
                       Discuss {service.category} Needs
                     </ConsultationButton>
+                    <Link
+                      href={`/services/${service.id}`}
+                      className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#047857] underline-offset-4 hover:underline"
+                    >
+                      Open dedicated page
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
 
@@ -133,6 +146,8 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+
+      <PlatformEcosystem variant="surface" />
 
       <CtaBand
         heading="Not sure which engagement fits best?"

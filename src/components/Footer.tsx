@@ -61,7 +61,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href="/services#finance"
+                  href="/services/finance"
                   className="transition-colors hover:text-white"
                 >
                   Finance — Accounting & CFO Advisory
@@ -69,7 +69,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#technology"
+                  href="/services/technology"
                   className="transition-colors hover:text-white"
                 >
                   Technology — Systems & AI Automation
@@ -77,7 +77,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#growth"
+                  href="/services/growth"
                   className="transition-colors hover:text-white"
                 >
                   Growth — FP&A & Strategy

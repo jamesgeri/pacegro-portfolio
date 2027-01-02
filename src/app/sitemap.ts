@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { servicesData } from "@/data/content";
 import { getAllInsights } from "@/lib/insights";
 
 export const dynamic = "force-static";
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
+  const serviceRoutes = servicesData.map((service) => ({
+    url: `${baseUrl}/services/${service.id}/`,
+    lastModified: latestPostDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
+
   const insightRoutes = insights.map((post) => {
     const parsed = new Date(`${post.date}T00:00:00Z`);
     return {
@@ -36,5 +44,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...insightRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...insightRoutes];
 }

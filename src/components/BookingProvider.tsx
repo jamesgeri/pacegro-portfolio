@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useRef,
+  useState,
 } from "react";
 import Link from "next/link";
 import {
@@ -50,7 +51,7 @@ function getCalLink(bookingUrl: string): string {
   }
 }
 
-function initCalInline(bookingUrl: string) {
+function initCalInline(bookingUrl: string, onReady: () => void) {
   if (typeof window === "undefined") return;
 
   const calLink = getCalLink(bookingUrl);
@@ -107,6 +108,11 @@ function initCalInline(bookingUrl: string) {
   const ns = Cal.ns?.[CAL_NAMESPACE];
   if (!ns) return;
 
+  ns("on", {
+    action: "linkReady",
+    callback: onReady,
+  });
+
   ns("inline", {
     elementOrSelector: `#${CAL_CONTAINER_ID}`,
     config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
@@ -121,6 +127,25 @@ function initCalInline(bookingUrl: string) {
     hideEventTypeDetails: false,
     layout: "month_view",
   });
+
+  // Fallback: detect iframe load in case linkReady doesn't fire
+  const container = document.getElementById(CAL_CONTAINER_ID);
+  if (container) {
+    const observer = new MutationObserver(() => {
+      const iframe = container.querySelector("iframe");
+      if (iframe) {
+        iframe.addEventListener("load", () => {
+          onReady();
+          observer.disconnect();
+        });
+      }
+    });
+    observer.observe(container, { childList: true, subtree: true });
+    setTimeout(() => {
+      observer.disconnect();
+      onReady();
+    }, 8000);
+  }
 }
 
 interface BookingContextValue {
@@ -140,6 +165,7 @@ export function useBooking() {
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const calInitializedRef = useRef(false);
+  const [calReady, setCalReady] = useState(false);
 
   const bookingUrl = siteConfig.booking.url;
   const hasLiveBooking = Boolean(bookingUrl);
@@ -152,7 +178,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
     if (hasLiveBooking && !calInitializedRef.current) {
       calInitializedRef.current = true;
       requestAnimationFrame(() => {
-        initCalInline(bookingUrl);
+        initCalInline(bookingUrl, () => setCalReady(true));
       });
     }
   }, [bookingUrl, hasLiveBooking]);
@@ -258,7 +284,26 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         >
           {hasLiveBooking ? (
             <div className="space-y-4">
-              <div className="min-h-[540px] w-full overflow-hidden border border-[#E5E5E5] bg-white">
+              <div className="relative min-h-[540px] w-full overflow-hidden border border-[#E5E5E5] bg-white">
+                {!calReady && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-6 text-center"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-8 w-8 animate-spin rounded-full border-2 border-[#D4E4DD] border-t-[#047857]"
+                    />
+                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#525252]">
+                      Loading available times…
+                    </p>
+                    <p className="max-w-xs text-xs text-[#737373]">
+                      Connecting to the live calendar. If it takes more than a
+                      moment, use the direct link below.
+                    </p>
+                  </div>
+                )}
                 <div
                   id={CAL_CONTAINER_ID}
                   style={{ width: "100%", height: "100%", overflow: "scroll" }}

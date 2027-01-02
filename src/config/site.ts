@@ -19,7 +19,7 @@ export const siteConfig = {
     url: process.env.NEXT_PUBLIC_CAL_URL || "https://cal.com/pacegro/30min",
     embedEnabled: true,
     fallbackCalExample: "https://cal.com/pacegro/consultation",
-    sessionTitle: "30-Minute Executive Discovery Call",
+    sessionTitle: "30-Minute Consultation with James Geri",
     sessionDetails: [
       "Review your current financial stack, reporting cadence, and operational bottlenecks",
       "Identify high-leverage opportunities across advisory, ERP, and AI automation",

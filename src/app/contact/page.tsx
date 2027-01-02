@@ -7,6 +7,9 @@ import { ConsultationButton } from "@/components/ConsultationButton";
 
 export const metadata: Metadata = {
   title: "Contact",
+  alternates: {
+    canonical: "/contact/",
+  },
   description:
     "Schedule a consultation or send a message to Pacegro to discuss financial advisory, systems implementation, or business automation.",
 };
@@ -14,7 +17,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="relative border-b border-[#E5E5E5] bg-white py-16 sm:py-24">
+      <section className="relative border-b border-[#E5E5E5] bg-white py-10 sm:py-14">
         <div
           aria-hidden="true"
           className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
@@ -23,22 +26,22 @@ export default function ContactPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857]">
             PACEGRO {"//"} CONTACT
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-4xl">
             Let’s build a stronger, smarter and more scalable business.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
-            Schedule a 30-minute executive discovery call directly, or send us a
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
+            Schedule a 30-minute consultation with James Geri directly, or send us a
             note with a bit of context on your company and goals.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#F2F7F5] py-16 sm:py-24">
-        <div className="mx-auto mb-10 max-w-6xl px-6">
+      <section className="bg-[#F2F7F5] py-10 sm:py-14">
+        <div className="mx-auto mb-6 max-w-6xl px-6">
           <div className="grid gap-px border border-[#D4E4DD] bg-[#D4E4DD] sm:grid-cols-3">
             {[
               { step: "01", title: "Book or send a note", text: "Choose a time directly or share quick context below." },
-              { step: "02", title: "30-min discovery call", text: "Speak directly with James—no sales handoffs." },
+              { step: "02", title: "30-min consultation", text: "Speak directly with James—no sales handoffs." },
               { step: "03", title: "Clear scope & next steps", text: "Leave with practical priorities and transparent options." },
             ].map((item) => (
               <div key={item.step} className="bg-white px-5 py-4">

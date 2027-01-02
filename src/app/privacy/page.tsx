@@ -5,6 +5,9 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: {
+    canonical: "/privacy/",
+  },
   description:
     "How Pacegro collects, uses, and protects information submitted through pacegro.com.",
 };

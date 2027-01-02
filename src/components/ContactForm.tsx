@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AlertCircle, ArrowRight, Check, Mail } from "lucide-react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 type SubmitState = "idle" | "submitting" | "success" | "demo-ready" | "error";
@@ -381,21 +382,11 @@ export function ContactForm() {
             className="pg-input mt-1.5 max-w-full truncate pr-8"
           >
             <option value="">Select an area…</option>
-            <option value="Accounting & CFO Advisory">
-              Finance — Accounting & CFO Advisory
-            </option>
-            <option value="Financial Systems & AI Automation">
-              Technology — Financial Systems & AI Automation
-            </option>
-            <option value="FP&A & Growth Strategy">
-              Growth — FP&A & Growth Strategy
-            </option>
-            <option value="Multiple areas / All of the above">
-              Multiple areas / All of the above
-            </option>
-            <option value="Other / Not sure yet">
-              Other / Not sure yet
-            </option>
+            <option value="Finance (Accounting & CFO)">Finance (Accounting &amp; CFO)</option>
+            <option value="Technology (Systems & AI)">Technology (Systems &amp; AI)</option>
+            <option value="Growth (FP&A & Strategy)">Growth (FP&amp;A &amp; Strategy)</option>
+            <option value="Multiple areas">Multiple areas</option>
+            <option value="Not sure yet">Not sure yet</option>
           </select>
         </div>
       </div>
@@ -435,6 +426,16 @@ export function ContactForm() {
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+      <p className="mt-4 text-center font-mono text-[11px] text-[#737373] sm:text-right">
+        By submitting this form, you agree to our{" "}
+        <Link
+          href="/privacy"
+          className="text-[#0A0A0A] underline decoration-[#047857]/50 underline-offset-4 transition-colors hover:text-[#047857]"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }

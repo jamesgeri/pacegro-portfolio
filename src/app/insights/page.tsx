@@ -6,6 +6,9 @@ import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Insights",
+  alternates: {
+    canonical: "/insights/",
+  },
   description:
     "Practical frameworks and essays from Pacegro on financial operations, fractional CFO leadership, ERP systems, and AI business automation.",
 };

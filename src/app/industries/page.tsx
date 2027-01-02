@@ -5,6 +5,9 @@ import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Industries",
+  alternates: {
+    canonical: "/industries/",
+  },
   description:
     "Financial advisory, systems implementation, and automation tailored for e-commerce, SaaS, startups, professional services, and SMBs.",
 };

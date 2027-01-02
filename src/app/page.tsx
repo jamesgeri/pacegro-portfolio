@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -6,9 +7,16 @@ import { getAllInsights } from "@/lib/insights";
 import { HeroVisual } from "@/components/HeroVisual";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ConsultationButton } from "@/components/ConsultationButton";
+import { PlatformEcosystem } from "@/components/PlatformEcosystem";
 import { CtaBand } from "@/components/CtaBand";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const recentInsights = getAllInsights().slice(0, 3);
@@ -139,7 +147,7 @@ export default function HomePage() {
             {servicesData.map((service, idx) => (
               <Link
                 key={service.id}
-                href={`/services#${service.id}`}
+                href={`/services/${service.id}`}
                 className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA]"
               >
                 {/* Razor emerald top hover rule */}
@@ -178,6 +186,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <PlatformEcosystem variant="featured" />
 
       {/* 3. OUR APPROACH SECTION — SUBTLE EMERALD-MIST FEATURE BAND */}
       <section className="border-y border-[#D4E4DD] bg-[#F2F7F5] py-20 sm:py-28">
