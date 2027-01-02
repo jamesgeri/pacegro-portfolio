@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { approachSteps, principlesData } from "@/data/content";
 import Image from "next/image";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -112,7 +112,7 @@ export default function AboutPage() {
                       James Geri
                     </p>
                     <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#34D399]">
-                      Leadership · Pacegro
+                      Finance & Operations Leadership
                     </p>
                   </div>
                 </div>
@@ -132,6 +132,36 @@ export default function AboutPage() {
                   leadership teams to bring clear financial reporting, modern
                   systems, and practical automation under one roof.
                 </p>
+                <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-white/80">
+                  {[
+                    { label: "9+ years in finance & operations", detail: "partnering directly with founders on growth, profitability, and strategic decisions." },
+                    { label: "Hands-on operating leadership", detail: "led finance and ops for a $10M+ luxury consumer brand—helping drive 30% YoY e-commerce growth while cutting operating expenses by 30%." },
+                    { label: "Public accounting foundation", detail: "audits and financial reviews at Moss Adams ($10M–$1B+ companies) and Szabo Accountancy across reporting and internal controls." },
+                    { label: "Education & exams", detail: "UC Santa Cruz, Business Management Economics (Finance) · Passed FINRA SIE & Series 63." },
+                  ].map((item) => (
+                    <li key={item.label} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
+                      <span>
+                        <strong className="font-semibold text-white">{item.label}</strong> — {item.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 border-t border-white/12 pt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+                    Core Systems &amp; Analytics
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {["Excel", "SQL", "Tableau", "QuickBooks", "Shopify", "Amazon Seller Central", "ADP"].map((tool) => (
+                      <span
+                        key={tool}
+                        className="border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white/75"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
                 <div className="mt-6">
                   <a
                     href={siteConfig.social.founderLinkedin}
